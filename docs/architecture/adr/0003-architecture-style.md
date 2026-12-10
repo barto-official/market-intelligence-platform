@@ -1,14 +1,14 @@
-# ADR 0003: Modular Monolith, Batch Ingestion, and Hexagonal Codebase Architecture
+# ADR 0003: Architecture Style
 
-| Metadata          | Value                                                                                                                                                      |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Date**          | 2026-04-30                                                                                                                                                 |
-| **Author**        | @barto-official                                                                                                                                            |
-| **Status**        | `Proposed`                                                                                                                                                 |
-| **Tags**          | architecture, architecture-style, modular-monolith, hexagonal                                                                                              |
-| **Related**       | `docs/architecture/adr/0002-system-context.md`, `docs/architecture/diagrams/c2-target-architecture.drawio.svg`, `docs/architecture/domain/ddd-exercise.md` |
-| **Supersedes**    | N/A                                                                                                                                                        |
-| **Superseded by** | N/A                                                                                                                                                        |
+| Metadata          | Value                                                                                                          |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Date**          | 2026-04-30                                                                                                     |
+| **Author**        | @barto-official                                                                                                |
+| **Status**        | `Accepted`                                                                                                     |
+| **Tags**          | architecture, architecture-style, modular-monolith, hexagonal                                                  |
+| **Related**       | `docs/architecture/adr/0002-system-context.md`, `docs/architecture/diagrams/c2-target-architecture.drawio.svg` |
+| **Supersedes**    | N/A                                                                                                            |
+| **Superseded by** | N/A                                                                                                            |
 
 ## 1) Context & Problem Statement
 
@@ -58,7 +58,7 @@ The product-facing backend is one deployable application, internally organized b
 
 - **In scope:** initial runtime architecture style (modular monolith), internal codebase structure (hexagonal modules per bounded context), dependency rules, adapter/port conventions, cross-module boundary strategy.
 - **Out of scope:** concrete web framework, ORM, dependency-injection library, database choice, cloud provider, auth provider, observability vendor, detailed API design.
-- **Assumptions:** first users and workloads do not require independent service scaling; bounded contexts from strategic DDD exercise guide module boundaries (see `ddd-exercise.md` for reference, not as a formal ADR).
+- **Assumptions:** first users and workloads do not require independent service scaling; bounded contexts from strategic DDD work guide module boundaries.
 - **Non-goals:** no microservices, no streaming-first architecture, no broker execution architecture in the initial platform, no global Clean Architecture layering from day one.
 
 ### Affected Architecture Views
@@ -118,8 +118,9 @@ Revisit the internal architecture style per module when: orchestration logic spr
 1. **Layered monolith** — a single backend application organized mostly by technical layers (`controllers/`, `services/`, `repositories/`). Simple, familiar, fast to start, and easy to deploy. Not suitable here because our domains are fairly independent and matter more than generic technical layers. If everything is organized as generic services and repositories, the system can easily become a "service soup" where domain ownership is unclear.
 
 1. **Microservices** — each major domain becomes an independently deployed service. Professional and aligned with domain distribution, but technical overkill at the beginning. Switch to microservices only when independent scaling, reliability isolation, team ownership, deployment cadence, compliance boundaries, or traffic patterns require it.
+
    | Trigger                      | Example                                             |
-   | \---------------------------- | --------------------------------------------------- |
+   | ---------------------------- | --------------------------------------------------- |
    | Independent scaling          | inference service needs GPUs; backend does not      |
    | Different reliability needs  | broker execution needs stricter isolation           |
    | Different team ownership     | data/ML team owns models; app team owns UX/backend  |
