@@ -4,7 +4,7 @@
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Date**          | 2026-04-30                                                                                                                                                 |
 | **Author**        | @barto-official                                                                                                                                            |
-| **Status**        | `Proposed`                                                                                                                                                 |
+| **Status**        | `Accepted`                                                                                                                                                 |
 | **Tags**          | architecture, architecture-style, modular-monolith, hexagonal                                                                                              |
 | **Related**       | `docs/architecture/adr/0002-system-context.md`, `docs/architecture/diagrams/c2-target-architecture.drawio.svg`, `docs/architecture/domain/ddd-exercise.md` |
 | **Supersedes**    | N/A                                                                                                                                                        |
