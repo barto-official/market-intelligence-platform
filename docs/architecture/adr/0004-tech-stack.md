@@ -6,7 +6,7 @@
 | **Author**        | @barto-official (draft prepared for review)                                                              |
 | **Status**        | `Accepted`                                                                                               |
 | **Tags**          | architecture, modular-monolith, hexagonal, data, postgresql, duckdb, parquet, rest, fastapi, integration |
-| **Related**       | `docs/architecture/adr/0003-architecture-stack.md`                                                       |
+| **Related**       | `docs/architecture/adr/0003-architecture-style.md`                                                       |
 | **Supersedes**    | N/A                                                                                                      |
 | **Superseded by** | N/A                                                                                                      |
 
