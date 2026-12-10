@@ -1,4 +1,4 @@
-# ADR 0003: Modular Monolith, Batch Ingestion, and Hexagonal Codebase Architecture
+# ADR 0003: Architecture Style & Tech Stack
 
 | Metadata          | Value                                                                                                                                                      |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -118,8 +118,9 @@ Revisit the internal architecture style per module when: orchestration logic spr
 1. **Layered monolith** — a single backend application organized mostly by technical layers (`controllers/`, `services/`, `repositories/`). Simple, familiar, fast to start, and easy to deploy. Not suitable here because our domains are fairly independent and matter more than generic technical layers. If everything is organized as generic services and repositories, the system can easily become a "service soup" where domain ownership is unclear.
 
 1. **Microservices** — each major domain becomes an independently deployed service. Professional and aligned with domain distribution, but technical overkill at the beginning. Switch to microservices only when independent scaling, reliability isolation, team ownership, deployment cadence, compliance boundaries, or traffic patterns require it.
+
    | Trigger                      | Example                                             |
-   | \---------------------------- | --------------------------------------------------- |
+   | ---------------------------- | --------------------------------------------------- |
    | Independent scaling          | inference service needs GPUs; backend does not      |
    | Different reliability needs  | broker execution needs stricter isolation           |
    | Different team ownership     | data/ML team owns models; app team owns UX/backend  |

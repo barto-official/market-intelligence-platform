@@ -40,7 +40,7 @@ repos:
       - id: adr-index
         name: Generate ADR & RFC Index
         entry: python scripts/generate_index.py
-        language: system
+        language: python
         files: ^docs/architecture/adr/.*\.md$|^scripts/generate_index\.py$|^docs/architecture/adr/index.md$|^docs/rfc/index.md$
         pass_filenames: false
         stages: [pre-commit]
