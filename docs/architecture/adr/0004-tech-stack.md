@@ -1,4 +1,4 @@
-# ADR 0004: Initial Application, Data, and Integration Architecture
+# ADR 0004: Technology Stack
 
 | Metadata          | Value                                                                                                    |
 | ----------------- | -------------------------------------------------------------------------------------------------------- |
